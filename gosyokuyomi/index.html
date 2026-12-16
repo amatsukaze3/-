@@ -196,7 +196,7 @@ details.panel summary{cursor:pointer;font-weight:700;color:var(--sub)}
 
   <!-- 録音 -->
   <button class="taOpen" id="taOpen">⏱ タイムアタックにチャレンジ</button>
-  <button class="taOpen" id="zenOpen">🏁 前半アタック取りにチャレンジ</button>
+  <button class="taOpen" id="zenOpen">🏁 前半（後半）取りにチャレンジ</button>
   <section class="panel" id="taPanel" hidden>
     <h2>⏱ タイムアタック（20枚からランダムに17枚を、決まった時間でよみます）</h2>
     <div class="note">色をえらぶ</div>
@@ -214,7 +214,7 @@ details.panel summary{cursor:pointer;font-weight:700;color:var(--sub)}
     </div>
   </section>
   <section class="panel" id="zenPanel" hidden>
-    <h2>🏁 前半アタック取り（20枚からランダムに9枚を、決まった時間でよみます）</h2>
+    <h2>🏁 前半（後半）取り（20枚からランダムに9枚を、決まった時間でよみます）</h2>
     <div class="note">色をえらぶ</div>
     <div class="row chips" id="zenColors" style="margin:6px 0 12px"></div>
     <div class="note">コースをえらぶ</div>
@@ -770,12 +770,12 @@ const TA_COURSES = [
   { id: 'champ2', name: 'チャンピオンズカップ 入賞をめざす', desc: '決まり字＋1文字 ・ 17枚を13秒', mode: 'kimari1', sec: 13 },
   { id: 'free', name: 'タイムアタックチャレンジャー', desc: 'よみかたと秒数を自分で決める', free: true },
 ];
-// 前半アタック取り（9枚）のコース。よみかたは、それぞれのコースと同じ
+// 前半（後半）取り（9枚）のコース。よみかたは、それぞれのコースと同じ
 const ZEN_COURSES = [
   { id: 'rookie', name: 'ルーキーカップ 入賞をめざす', desc: '上の句の5文字 ・ 9枚を12秒', mode: 'shoku', sec: 12 },
   { id: 'champ1', name: 'チャンピオンズカップ 予選突破をめざす', desc: '上の句の5文字 ・ 9枚を8秒', mode: 'shoku', sec: 8 },
   { id: 'champ2', name: 'チャンピオンズカップ 入賞をめざす', desc: '決まり字＋1文字 ・ 9枚を6秒', mode: 'kimari1', sec: 6 },
-  { id: 'free', name: '前半アタック取りチャレンジャー', desc: 'よみかたと秒数を自分で決める', free: true },
+  { id: 'free', name: '前半（後半）アタック', desc: 'よみかたと秒数を自分で決める', free: true },
 ];
 // チャレンジャーでえらべる よみかた と、えらべる いちばん短い秒数（これより短いと早口すぎて聞き取れない）
 const TA_MODES = {
@@ -786,11 +786,11 @@ const TA_MODES = {
 const TA_MAXSEC = 60, TA_RMAX = 1.85;   // TA_RMAX：これより速くなるときは、まず前後の無音をけずる
 const TA_SETS = {
   time: { label: 'タイムアタック', n: 17, courses: TA_COURSES, ids: 'ta' },
-  zen:  { label: '前半アタック取り', n: 9, courses: ZEN_COURSES, ids: 'zen' },
+  zen:  { label: '前半（後半）取り', n: 9, courses: ZEN_COURSES, ids: 'zen' },
 };
 // 秒数の一番短い値は、枚数に合わせて決める（枚数が少ないほど、同じ速さで短い秒数になる）
 function taMin(mode, n){ return n === 17 ? TA_MODES[mode].min : Math.ceil(TA_MODES[mode].min * n / 17); }
-// 設定（色・コース・よみかた・秒数）は、タイムアタックと前半アタック取りでそれぞれ覚える
+// 設定（色・コース・よみかた・秒数）は、タイムアタックと前半（後半）取りでそれぞれ覚える
 const tas = {};
 for (const k of Object.keys(TA_SETS)){
   const pre = k === 'time' ? 'ta' : 'zen', ds = TA_SETS[k];
